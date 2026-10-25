@@ -6,7 +6,11 @@
   --text-soft: #9ca3af;
   --text-muted: #646669;
   --accent: #e2b714;
-  --accent-soft: rgba(226, 183, 20, 0.12);
+  --accent-rgb: 226, 183, 20;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --text-strong: #e5e7eb;
+  --text-dim: #8a8f96;
+  --word-size: 34px;
   --danger: #f87171;
   --danger-bg: rgba(239, 68, 68, 0.1);
   --danger-border: rgba(239, 68, 68, 0.3);
@@ -29,6 +33,7 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 button, input { font: inherit; }
@@ -54,6 +59,7 @@ button {
   width: min(100%, 1200px);
   margin: 0 auto;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
@@ -88,9 +94,9 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 18px;
-  background: rgba(226,183,20,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(226,183,20,0.18);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb),0.18);
 }
 
 .brand h1,
@@ -103,7 +109,7 @@ button {
 .brand h1 {
   font-size: 20px;
   letter-spacing: 0.02em;
-  color: #e5e7eb;
+  color: var(--text-strong);
 }
 
 .brand p,
@@ -112,7 +118,7 @@ button {
 .small-muted {
   margin: 0;
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--text-dim);
 }
 
 .pill-group,
@@ -157,7 +163,7 @@ button {
 .secondary-button:hover,
 .restart-button:hover {
   background: rgba(255,255,255,0.05);
-  color: #e5e7eb;
+  color: var(--text-strong);
 }
 
 .pill-button.active,
@@ -211,13 +217,13 @@ button {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: rgba(226,183,20,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   color: var(--accent);
 }
 
 .category-title {
   font-size: 14px;
-  color: #e5e7eb;
+  color: var(--text-strong);
   font-weight: 600;
   margin: 0 0 3px;
 }
@@ -274,7 +280,7 @@ button {
 .stat-value {
   font-size: 32px;
   font-weight: 600;
-  color: #e5e7eb;
+  color: var(--text-strong);
   line-height: 1;
 }
 
@@ -323,7 +329,7 @@ button {
   border: 1px solid var(--border);
   color: var(--text-soft);
 }
-.restart-button:hover { border-color: rgba(226,183,20,0.3); }
+.restart-button:hover { border-color: rgba(var(--accent-rgb),0.3); }
 
 .primary-button {
   flex: 1;
@@ -340,7 +346,7 @@ button {
 
 .viewport {
   position: relative;
-  height: 290px;
+  height: calc(var(--word-size) * 5.4 + 64px);
   overflow: hidden;
   background: var(--panel-2);
   border-radius: 20px;
@@ -368,8 +374,8 @@ button {
   color: var(--danger);
 }
 .current-word-badge.prefix-correct {
-  border-color: rgba(226,183,20,0.3);
-  background: rgba(226,183,20,0.1);
+  border-color: rgba(var(--accent-rgb),0.3);
+  background: rgba(var(--accent-rgb),0.1);
   color: #f4d35e;
 }
 .current-word-badge.exact {
@@ -403,7 +409,7 @@ button {
   flex-wrap: wrap;
   gap: 12px 10px;
   align-content: flex-start;
-  font-size: 34px;
+  font-size: var(--word-size);
   font-weight: 500;
   line-height: 1.8;
   letter-spacing: 0.01em;
@@ -432,7 +438,7 @@ button {
   border-radius: 999px;
   background: rgba(52, 211, 153, 0.55);
 }
-.word.active.prefix { background: rgba(226,183,20,0.08); box-shadow: 0 0 0 1px rgba(226,183,20,0.12); }
+.word.active.prefix { background: rgba(var(--accent-rgb),0.08); box-shadow: 0 0 0 1px rgba(var(--accent-rgb),0.12); }
 .word.active.invalid { background: rgba(239,68,68,0.08); box-shadow: 0 0 0 1px rgba(239,68,68,0.16); }
 .word.active.warning { background: rgba(239,68,68,0.12); box-shadow: 0 0 0 1px rgba(239,68,68,0.18); }
 .word.shake { animation: typeflow-shake 0.28s ease-in-out; }
@@ -500,14 +506,14 @@ button {
   position: absolute;
   inset: 12px;
   border-radius: 16px;
-  background: rgba(226,183,20,0.1);
+  background: rgba(var(--accent-rgb),0.1);
   color: var(--accent);
 }
 
 .loading-title {
   font-size: 18px;
   font-weight: 600;
-  color: #e5e7eb;
+  color: var(--text-strong);
   text-align: center;
 }
 .loading-subtitle { margin-top: 4px; color: var(--text-soft); font-size: 14px; text-align: center; }
@@ -542,10 +548,10 @@ button {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: rgba(226,183,20,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   color: var(--accent);
 }
-.result-title { font-size: 32px; color: #e5e7eb; }
+.result-title { font-size: 32px; color: var(--text-strong); }
 .result-subtitle { font-size: 14px; }
 .result-grid {
   display: grid;
@@ -562,9 +568,9 @@ button {
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-dim);
 }
-.result-value { font-size: 32px; font-weight: 600; color: #e5e7eb; }
+.result-value { font-size: 32px; font-weight: 600; color: var(--text-strong); }
 .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
 .boot-overlay {
@@ -586,9 +592,9 @@ button {
   width: 64px;
   height: 64px;
   border-radius: 22px;
-  background: rgba(226,183,20,0.12);
+  background: rgba(var(--accent-rgb),0.12);
   color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(226,183,20,0.16);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb),0.16);
 }
 .boot-title { font-size: 30px; color: #f3f4f6; }
 .boot-bar-box {
@@ -645,6 +651,47 @@ button {
   .header { margin-bottom: 24px; }
   .stats-grid,
   .result-grid { grid-template-columns: 1fr; }
-  .words-wrap { font-size: 30px; }
+  :root { --word-size: 30px; }
   .result-title { font-size: 26px; }
+}
+
+/* ===== Melhorias ===== */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hidden-input { font-size: 16px; }
+.hidden-input:focus-visible { outline: none; }
+
+.stat-value,
+.result-value,
+.boot-row { font-variant-numeric: tabular-nums; }
+
+.strong { color: var(--text-strong); }
+
+.category-button[aria-pressed="true"] { font-weight: 600; }
+
+.badges-row { min-height: 46px; }
+.warning-badge { flex: 1 1 280px; }
+
+.caret-slot { width: 0; }
+.game-card.is-typing .caret { animation: none; }
+
+.record-note {
+  margin: -8px 0 20px;
+  font-size: 14px;
+  color: var(--accent);
+}
+.record-note.muted { color: var(--text-dim); }
+
+.loading-overlay { animation: fade-in 0.15s ease; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

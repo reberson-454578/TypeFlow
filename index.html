@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="text.png" type="image/x-icon">
+  <meta name="description" content="TypeFlow: teste de digitação em português, direto no navegador. Escolha a categoria, a duração e acompanhe PPM e precisão." />
+  <meta name="theme-color" content="#191b1f" />
+  <link rel="icon" href="text.png" type="image/png" />
   <title>TypeFlow</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app"></div>
-  <input id="hiddenInput" class="hidden-input" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" />
+  <noscript>O TypeFlow precisa de JavaScript para funcionar.</noscript>
+  <input id="hiddenInput" class="hidden-input" type="text" aria-label="Campo de digitação do teste" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" />
+  <script src="words.js"></script>
+  <script src="icons.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
